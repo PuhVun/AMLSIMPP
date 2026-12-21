@@ -1,0 +1,6 @@
+LR 2 7 val 0.0423 test PR-AUC 0.0067 base 0.00088 13s
+XGB 2 7 val 0.072 test PR-AUC 0.012 base 0.00088 21s
+LR 2 14 val 0.0255 test PR-AUC 0.0057 base 0.00159 10s
+XGB 2 14 val 0.0506 test PR-AUC 0.0074 base 0.00159 23s
+LR 2 30 val 0.0202 test PR-AUC 0.0064 base 0.00302 10s
+XGB 2 30 val 0.0334 test PR-AUC 0.0049 base 0.00302 12s

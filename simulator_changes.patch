@@ -1,0 +1,214 @@
+diff --git a/scripts/transaction_graph_generator.py b/scripts/transaction_graph_generator.py
+index ed6d73e..dcd6d14 100644
+--- a/scripts/transaction_graph_generator.py
++++ b/scripts/transaction_graph_generator.py
+@@ -801,6 +801,8 @@ class TransactionGenerator:
+         idx_max_period = None
+         idx_bank = None
+         idx_sar = None
++        idx_start_step = None
++        idx_end_step = None
+ 
+         with open(alert_file, "r") as rf:
+             reader = csv.reader(rf)
+@@ -829,6 +831,10 @@ class TransactionGenerator:
+                     idx_bank = i
+                 elif k == "is_sar":  # SAR flag
+                     idx_sar = i
++                elif k == "start_step":  # Optional temporal placement window start step
++                    idx_start_step = i
++                elif k == "end_step":  # Optional temporal placement window end step
++                    idx_end_step = i
+                 else:
+                     logger.warning("Unknown column name in %s: %s" % (alert_file, k))
+ 
+@@ -848,6 +854,8 @@ class TransactionGenerator:
+                 max_period = parse_int(row[idx_max_period])
+                 bank_id = row[idx_bank] if idx_bank is not None else ""  # If empty, it has inter-bank transactions
+                 is_sar = parse_flag(row[idx_sar])
++                win_start = parse_int(row[idx_start_step]) if idx_start_step is not None and row[idx_start_step] != "" else None
++                win_end = parse_int(row[idx_end_step]) if idx_end_step is not None and row[idx_end_step] != "" else None
+ 
+                 if typology_name not in self.alert_types:
+                     logger.warning("Pattern type name (%s) must be one of %s"
+@@ -857,12 +865,12 @@ class TransactionGenerator:
+                 for i in range(num_patterns):
+                     num_accts = random.randrange(min_accts, max_accts + 1)
+                     period = random.randrange(min_period, max_period + 1)
+-                    self.add_aml_typology(is_sar, typology_name, num_accts, min_amount, max_amount, period, bank_id, schedule)
++                    self.add_aml_typology(is_sar, typology_name, num_accts, min_amount, max_amount, period, bank_id, schedule, win_start, win_end)
+                     count += 1
+                     if count % 1000 == 0:
+                         logger.info("Created %d alerts" % count)
+ 
+-    def add_aml_typology(self, is_sar, typology_name, num_accounts, min_amount, max_amount, period, bank_id="", schedule=1):
++    def add_aml_typology(self, is_sar, typology_name, num_accounts, min_amount, max_amount, period, bank_id="", schedule=1, win_start=None, win_end=None):
+         """Add an AML typology transaction set
+         :param is_sar: Whether the alerted transaction set is SAR (True) or false-alert (False)
+         :param typology_name: Name of pattern type
+@@ -916,8 +924,17 @@ class TransactionGenerator:
+         else:
+             is_external = False
+ 
+-        start_date = random.randrange(0, self.total_steps - period + 1)
+-        end_date = start_date + period - 1 # end_date is inclusive
++        if win_start is not None or win_end is not None:
++            w_start = max(0, win_start) if win_start is not None else 0
++            w_end = min(self.total_steps - 1, win_end) if win_end is not None else (self.total_steps - 1)
++            if w_start > w_end:
++                raise ValueError("Invalid temporal window: start_step (%d) > end_step (%d)" % (w_start, w_end))
++            eff_period = min(period, w_end - w_start + 1)
++            start_date = random.randrange(w_start, w_end - eff_period + 2)
++            end_date = start_date + eff_period - 1
++        else:
++            start_date = random.randrange(0, self.total_steps - period + 1)
++            end_date = start_date + period - 1 # end_date is inclusive
+ 
+         # Create subgraph structure with transaction attributes
+         model_id = self.alert_types[typology_name]  # alert model ID
+diff --git a/src/main/java/amlsim/model/aml/CycleTypology.java b/src/main/java/amlsim/model/aml/CycleTypology.java
+index b917468..2bd9e19 100755
+--- a/src/main/java/amlsim/model/aml/CycleTypology.java
++++ b/src/main/java/amlsim/model/aml/CycleTypology.java
+@@ -34,32 +34,40 @@ public class CycleTypology extends AMLTypology {
+         int length = members.size();  // Number of members (total transactions)
+         steps = new long[length];
+ 
+-        int allStep = (int)AMLSim.getNumOfSteps();
+-        int period = (int)(endStep - startStep);
+-        this.startStep = generateStartStep(allStep - period);  //  decentralize the first transaction step
+-        this.endStep = Math.min(this.startStep + period, allStep);
++        // Preserve the configured [startStep, endStep] window from alert_members.csv.
++        // Previously, CycleTypology overwrote startStep and endStep with a random window
++        // across [0, numOfSteps], which broke temporal SAR placement and could spill into
++        // the reserved observation period. All cycle steps are now scheduled within
++        // [startStep, endStep] using the seeded AMLSim RNG for reproducibility.
++        int period = Math.max((int)(endStep - startStep), 0);
+ 
+         if(modelID == FIXED_INTERVAL){  // Ordered, same interval
+-            period = (int)(endStep - startStep);
+-            if(length < period){
+-                this.interval = period / length; // If there is enough number of available steps, make transaction with interval
++            if(period == 0){
++                this.interval = 1;
++                Arrays.fill(steps, startStep);
++            }else if(length < period){
++                this.interval = Math.max(period / Math.max(length, 1), 1); // If there is enough number of available steps, make transaction with interval
+                 for(int i=0; i<length-1; i++){
+-                    steps[i] = startStep + interval * i;
++                    steps[i] = Math.min(endStep, startStep + (long)interval * i);
+                 }
+                 steps[length-1] = endStep;
+             }else{
+                 this.interval = 1;
+-                long batch = length / period;  // Because of too many transactions, make one or more transactions per step
++                long batch = Math.max((length + period - 1) / period, 1);  // Because of too many transactions, make one or more transactions per step
+                 for(int i=0; i<length-1; i++){
+-                    steps[i] = startStep + i / batch;
++                    steps[i] = Math.min(endStep, startStep + i / batch);
+                 }
+                 steps[length-1] = endStep;
+             }
+         }else if(modelID == RANDOM_INTERVAL || modelID == UNORDERED){  // Random interval
+             this.interval = 1;
+             // Ensure the specified period
+-            steps[0] = startStep;
+-            steps[1] = endStep;
++            if(length >= 1){
++                steps[0] = startStep;
++            }
++            if(length >= 2){
++                steps[1] = endStep;
++            }
+             for(int i=2; i<length; i++){
+                 steps[i] = getRandomStep();
+             }
+diff --git a/src/main/java/amlsim/model/aml/FanInTypology.java b/src/main/java/amlsim/model/aml/FanInTypology.java
+index 23a6a5a..03f2171 100755
+--- a/src/main/java/amlsim/model/aml/FanInTypology.java
++++ b/src/main/java/amlsim/model/aml/FanInTypology.java
+@@ -43,26 +43,31 @@ public class FanInTypology extends AMLTypology {
+         }
+ 
+         // Set transaction schedule
++        // Preserve the configured [startStep, endStep] window so temporal SAR placement
++        // (e.g., early/middle/late windows) is respected instead of resetting startStep near 0.
++        // We still draw a small seeded offset within the first interval via generateStartStep()
++        // to decentralize the first transaction while remaining inside [startStep, endStep]
++        // and preserving random-seed reproducibility.
+         int numOrigs = origList.size();
+-        int totalStep = (int)(endStep - startStep + 1);
+-        int defaultInterval = Math.max(totalStep / numOrigs, 1);
+-        this.startStep = generateStartStep(defaultInterval);  //  decentralize the first transaction step
++        int totalStep = Math.max((int)(endStep - startStep + 1), 1);
++        int defaultInterval = Math.max(totalStep / Math.max(numOrigs, 1), 1);
++        this.startStep = Math.min(this.endStep, this.startStep + generateStartStep(defaultInterval));
+ 
+         steps = new long[numOrigs];
+         if(schedulingID == SIMULTANEOUS){
+             long step = getRandomStep();
+             Arrays.fill(steps, step);
+-        }else if(schedulingID == FIXED_INTERVAL){
+-            int range = (int)(endStep - startStep + 1);
++        }else if(schedulingID == FIXED_INTERVAL || schedulingID == AMLTypology.FIXED_INTERVAL){
++            int range = Math.max((int)(endStep - startStep + 1), 1);
+             if(numOrigs < range){
+-                interval = range / numOrigs;
++                interval = Math.max(range / Math.max(numOrigs, 1), 1);
+                 for(int i=0; i<numOrigs; i++){
+-                    steps[i] = startStep + interval*i;
++                    steps[i] = Math.min(endStep, startStep + (long)interval * i);
+                 }
+             }else{
+-                long batch = numOrigs / range;
++                long batch = Math.max((numOrigs + range - 1) / range, 1);
+                 for(int i=0; i<numOrigs; i++){
+-                    steps[i] = startStep + i/batch;
++                    steps[i] = Math.min(endStep, startStep + i / batch);
+                 }
+             }
+         }else if(schedulingID == RANDOM_RANGE){
+diff --git a/src/main/java/amlsim/model/aml/FanOutTypology.java b/src/main/java/amlsim/model/aml/FanOutTypology.java
+index 860136b..2e0679d 100755
+--- a/src/main/java/amlsim/model/aml/FanOutTypology.java
++++ b/src/main/java/amlsim/model/aml/FanOutTypology.java
+@@ -41,26 +41,31 @@ public class FanOutTypology extends AMLTypology {
+         }
+ 
+         // Set schedule
++        // Preserve the configured [startStep, endStep] window so temporal SAR placement
++        // (e.g., early/middle/late windows) is respected instead of resetting startStep near 0.
++        // We still draw a small seeded offset within the first interval via generateStartStep()
++        // to decentralize the first transaction while remaining inside [startStep, endStep]
++        // and preserving random-seed reproducibility.
+         int numBenes = beneList.size();
+-        int totalStep = (int)(endStep - startStep + 1);
+-        int defaultInterval = Math.max(totalStep / numBenes, 1);
+-        this.startStep = generateStartStep(defaultInterval);  //  decentralize the first transaction step
++        int totalStep = Math.max((int)(endStep - startStep + 1), 1);
++        int defaultInterval = Math.max(totalStep / Math.max(numBenes, 1), 1);
++        this.startStep = Math.min(this.endStep, this.startStep + generateStartStep(defaultInterval));
+ 
+         steps = new long[numBenes];
+         if(scheduleID == SIMULTANEOUS){
+             long step = getRandomStep();
+             Arrays.fill(steps, step);
+         }else if(scheduleID == FIXED_INTERVAL){
+-            int range = (int)(endStep - startStep + 1);
++            int range = Math.max((int)(endStep - startStep + 1), 1);
+             if(numBenes < range){
+-                interval = range / numBenes;
++                interval = Math.max(range / Math.max(numBenes, 1), 1);
+                 for(int i=0; i<numBenes; i++){
+-                    steps[i] = startStep + interval*i;
++                    steps[i] = Math.min(endStep, startStep + (long)interval * i);
+                 }
+             }else{
+-                long batch = numBenes / range;
++                long batch = Math.max((numBenes + range - 1) / range, 1);
+                 for(int i=0; i<numBenes; i++){
+-                    steps[i] = startStep + i/batch;
++                    steps[i] = Math.min(endStep, startStep + i / batch);
+                 }
+             }
+         }else if(scheduleID == RANDOM_INTERVAL || scheduleID == UNORDERED){

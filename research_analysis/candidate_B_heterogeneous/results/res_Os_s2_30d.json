@@ -1,0 +1,42 @@
+{
+ "model": "Os",
+ "seed": 2,
+ "horizon": 30,
+ "val_pr_auc": 0.017543752389598745,
+ "grid_choice": [
+  64.0,
+  0.003,
+  10.0
+ ],
+ "best_epoch": 3,
+ "n_params": 32705,
+ "threshold": 0.16081157326698303,
+ "grid_trace": [
+  [
+   [
+    64.0,
+    0.003,
+    10.0
+   ],
+   0.017543752389598745,
+   3
+  ]
+ ],
+ "test": {
+  "pr_auc": 0.007261789659726933,
+  "roc_auc": 0.5285103910501148,
+  "precision": 0.028169014084507043,
+  "recall": 0.00558659217877095,
+  "f1": 0.009324009324009326,
+  "fpr": 0.0005834651062498414,
+  "p_at_r1": 0.043010752688172046,
+  "p_at_r5": 0.013313609467455622,
+  "p_at_r10": 0.007797641688855078,
+  "p_at_r50": 0.0034774436090225565,
+  "base_rate": 0.003018117133294553,
+  "n": 118617,
+  "n_pos": 358
+ },
+ "train_secs": 7.570095777511597,
+ "protocol_note": "epoch=20 random train cutoffs; max 12 epochs; patience 3; grid d{32,64} x lr 3e-3 x pos_weight{1,10}; other horizons/controls reuse the 14d choice"
+}

@@ -1,0 +1,14 @@
+{
+ "variant": "relay",
+ "seed": 0,
+ "horizon": 14,
+ "val_pr_auc": 0.03537266226766586,
+ "grid_choice": [
+  3,
+  0.05,
+  1
+ ],
+ "n_features": 63,
+ "val_base_rate": 0.0027497463826151956,
+ "secs": 23.4168438911438
+}

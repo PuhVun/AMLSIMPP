@@ -1,0 +1,33 @@
+feature_name,description,formula_or_method,historical_window,data_source,level,special_handling
+incoming_count,Total historical incoming transactions,Count of rows with bene_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0 if no incoming txs
+outgoing_count,Total historical outgoing transactions,Count of rows with orig_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0 if no outgoing txs
+incoming_amount,Total historical incoming amount,Sum of base_amt with bene_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0.0 if no incoming txs; also serves as weighted in-degree
+outgoing_amount,Total historical outgoing amount,Sum of base_amt with orig_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0.0 if no outgoing txs; also serves as weighted out-degree
+total_count,Total historical transactions (both directions),incoming_count + outgoing_count,All history (<= t),transactions.csv,account-level,0 if no txs
+total_amount,Total historical transaction amount (both directions),incoming_amount + outgoing_amount,All history (<= t),transactions.csv,account-level,0.0 if no txs; also serves as weighted total degree
+avg_incoming_amount,Mean historical incoming transaction amount,incoming_amount / incoming_count,All history (<= t),transactions.csv,account-level,0.0 if incoming_count == 0
+avg_outgoing_amount,Mean historical outgoing transaction amount,outgoing_amount / outgoing_count,All history (<= t),transactions.csv,account-level,0.0 if outgoing_count == 0
+max_incoming_amount,Maximum historical incoming transaction amount,max(base_amt) for bene_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0.0 if incoming_count == 0
+max_outgoing_amount,Maximum historical outgoing transaction amount,max(base_amt) for orig_acct == a and step <= t,All history (<= t),transactions.csv,account-level,0.0 if outgoing_count == 0
+amount_std,Standard deviation of historical transaction amounts,sqrt(max(0; E[x^2] - E[x]^2)) over all txs <= t,All history (<= t),transactions.csv,account-level,0.0 if total_count < 2
+days_since_last_incoming,Days elapsed since last incoming transaction,t - max(step for bene_acct == a and step <= t),All history (<= t),transactions.csv,account-level,float(t + 1) if no incoming txs <= t
+days_since_last_outgoing,Days elapsed since last outgoing transaction,t - max(step for orig_acct == a and step <= t),All history (<= t),transactions.csv,account-level,float(t + 1) if no outgoing txs <= t
+days_since_last_transaction,Days elapsed since last transaction in either direction,t - max(step for a in {orig; bene} and step <= t),All history (<= t),transactions.csv,account-level,float(t + 1) if no txs <= t
+incoming_count_7d,Incoming transaction count in prior 7 days,Count with bene_acct == a and t - 7 < step <= t,(t - 7; t],transactions.csv,account-level,0 if none
+outgoing_count_7d,Outgoing transaction count in prior 7 days,Count with orig_acct == a and t - 7 < step <= t,(t - 7; t],transactions.csv,account-level,0 if none
+incoming_amount_7d,Incoming transaction amount in prior 7 days,Sum of base_amt with bene_acct == a and t - 7 < step <= t,(t - 7; t],transactions.csv,account-level,0.0 if none
+outgoing_amount_7d,Outgoing transaction amount in prior 7 days,Sum of base_amt with orig_acct == a and t - 7 < step <= t,(t - 7; t],transactions.csv,account-level,0.0 if none
+incoming_count_14d,Incoming transaction count in prior 14 days,Count with bene_acct == a and t - 14 < step <= t,(t - 14; t],transactions.csv,account-level,0 if none
+outgoing_count_14d,Outgoing transaction count in prior 14 days,Count with orig_acct == a and t - 14 < step <= t,(t - 14; t],transactions.csv,account-level,0 if none
+incoming_amount_14d,Incoming transaction amount in prior 14 days,Sum of base_amt with bene_acct == a and t - 14 < step <= t,(t - 14; t],transactions.csv,account-level,0.0 if none
+outgoing_amount_14d,Outgoing transaction amount in prior 14 days,Sum of base_amt with orig_acct == a and t - 14 < step <= t,(t - 14; t],transactions.csv,account-level,0.0 if none
+incoming_count_30d,Incoming transaction count in prior 30 days,Count with bene_acct == a and t - 30 < step <= t,(t - 30; t],transactions.csv,account-level,0 if none
+outgoing_count_30d,Outgoing transaction count in prior 30 days,Count with orig_acct == a and t - 30 < step <= t,(t - 30; t],transactions.csv,account-level,0.0 if none
+incoming_amount_30d,Incoming transaction amount in prior 30 days,Sum of base_amt with bene_acct == a and t - 30 < step <= t,(t - 30; t],transactions.csv,account-level,0.0 if none
+outgoing_amount_30d,Outgoing transaction amount in prior 30 days,Sum of base_amt with orig_acct == a and t - 30 < step <= t,(t - 30; t],transactions.csv,account-level,0.0 if none
+unique_in_counterparties,Unique historical incoming counterparties,|{orig_acct : bene_acct == a and step <= t}|,All history (<= t),transactions.csv,account-level,0 if none; also serves as directed in-degree
+unique_out_counterparties,Unique historical outgoing counterparties,|{bene_acct : orig_acct == a and step <= t}|,All history (<= t),transactions.csv,account-level,0 if none; also serves as directed out-degree
+unique_total_counterparties,Unique historical counterparties (either direction),|in_counterparties U out_counterparties|,All history (<= t),transactions.csv,account-level,0 if none
+avg_amount_per_counterparty,Mean historical amount per unique counterparty,total_amount / unique_total_counterparties,All history (<= t),transactions.csv,account-level,0.0 if unique_total_counterparties == 0
+total_degree,Sum of unique in- and out-counterparties (not the union),unique_in_counterparties + unique_out_counterparties,All history (<= t),transactions.csv,graph-derived,0 if isolated
+outgoing_counterparty_concentration,Herfindahl-Hirschman Index (HHI) of outgoing amounts,sum_j (amt_{a->j} / outgoing_amount)^2 for step <= t,All history (<= t),transactions.csv,graph-derived,0.0 if outgoing_amount == 0.0

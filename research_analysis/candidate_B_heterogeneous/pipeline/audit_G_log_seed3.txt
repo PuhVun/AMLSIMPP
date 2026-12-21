@@ -1,0 +1,9 @@
+PASS s3 c=120 cycles 2..5 match reference (membership counts for home nodes) ref totals=[168.  10.   9.   6.] capped=0
+PASS s3 c=120 brute-force G-features (40 accounts, 1160 values) mismatches=0
+PASS s3 c=380 cycles 2..5 match reference (membership counts for home nodes) ref totals=[187.  12.  22.   5.] capped=0
+PASS s3 c=380 brute-force G-features (40 accounts, 1160 values) mismatches=0
+PASS s3 c=650 cycles 2..5 match reference (membership counts for home nodes) ref totals=[126.   8.   3.   3.] capped=0
+PASS s3 c=650 brute-force G-features (40 accounts, 1160 values) mismatches=0
+PASS s3 neighbour aggregates (30 accounts x 8 values) mismatches=0
+PASS s3 G-features invariant to scrambled future transactions 
+ALL PASS

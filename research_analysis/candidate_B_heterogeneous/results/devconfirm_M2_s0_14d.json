@@ -1,0 +1,14 @@
+{
+ "variant": "M2",
+ "seed": 0,
+ "horizon": 14,
+ "val_pr_auc": 0.07340110342316929,
+ "grid_choice": [
+  3,
+  0.05,
+  1
+ ],
+ "n_features": 91,
+ "val_base_rate": 0.0027497463826151956,
+ "secs": 41.69145441055298
+}

@@ -1,0 +1,14 @@
+{
+ "variant": "burst",
+ "seed": 0,
+ "horizon": 14,
+ "val_pr_auc": 0.06414644147852666,
+ "grid_choice": [
+  3,
+  0.2,
+  10
+ ],
+ "n_features": 76,
+ "val_base_rate": 0.0027497463826151956,
+ "secs": 27.43376922607422
+}

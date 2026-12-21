@@ -1,0 +1,158 @@
+file,column,pandas_dtype,rows,non_null,missing,unique,example_values
+accounts.csv,acct_id,int64,1446,1446,0,1446,0; 1; 2
+accounts.csv,dsply_nm,object,1446,1446,0,1446,C_0; C_1; C_2
+accounts.csv,type,object,1446,1446,0,1,I; I; I
+accounts.csv,acct_stat,object,1446,1446,0,1,A; A; A
+accounts.csv,acct_rptng_crncy,object,1446,1446,0,1,USD; USD; USD
+accounts.csv,prior_sar_count,bool,1446,1446,0,2,False; False; False
+accounts.csv,branch_id,int64,1446,1446,0,1,1; 1; 1
+accounts.csv,open_dt,int64,1446,1446,0,1,0; 0; 0
+accounts.csv,close_dt,int64,1446,1446,0,1,1000000; 1000000; 1000000
+accounts.csv,initial_deposit,float64,1446,1446,0,1446,96646.86; 80707.36; 52101.1
+accounts.csv,tx_behavior_id,float64,1446,0,1446,0,
+accounts.csv,bank_id,object,1446,1446,0,1,bank; bank; bank
+accounts.csv,first_name,object,1446,1446,0,420,Steven; Ronald; Robert
+accounts.csv,last_name,object,1446,1446,0,591,Collins; Cook; Fernandez
+accounts.csv,street_addr,object,1446,1446,0,1446,48764 Howard Forge Apt. 421; 9387 Grimes Green Apt. 801; 711 Golden Overpass
+accounts.csv,city,object,1446,1446,0,1362,Vanessaside; Pagetown; West Andreaville
+accounts.csv,state,object,1446,1446,0,59,VT; RI; OH
+accounts.csv,country,object,1446,1446,0,1,US; US; US
+accounts.csv,zip,int64,1446,1446,0,1435,79393; 65195; 44115
+accounts.csv,gender,object,1446,1446,0,2,Male; Male; Male
+accounts.csv,birth_date,object,1446,1446,0,1415,1995-08-13; 1995-09-01; 2022-10-04
+accounts.csv,ssn,object,1446,1446,0,1446,871-88-5410; 721-09-3131; 618-71-9628
+accounts.csv,lon,float64,1446,1446,0,1446,73.47969; 124.680009; -25.565183
+accounts.csv,lat,float64,1446,1446,0,1446,60.2738415; -30.4868135; 29.450832
+transactions.csv,tran_id,int64,121457,121457,0,121457,1; 2; 3
+transactions.csv,orig_acct,int64,121457,121457,0,890,982; 1107; 659
+transactions.csv,bene_acct,int64,121457,121457,0,1112,23; 104; 107
+transactions.csv,tx_type,object,121457,121457,0,1,TRANSFER; TRANSFER; TRANSFER
+transactions.csv,base_amt,float64,121457,121457,0,67243,501.95; 248.9; 552.61
+transactions.csv,tran_timestamp,object,121457,121457,0,720,2017-01-01T00:00:00Z; 2017-01-01T00:00:00Z; 2017-01-01T00:00:00Z
+transactions.csv,is_sar,bool,121457,121457,0,2,False; False; False
+transactions.csv,alert_id,int64,121457,121457,0,11,-1; -1; -1
+alert_accounts.csv,alert_id,int64,73,73,0,10,0; 0; 0
+alert_accounts.csv,alert_type,object,73,73,0,3,fan_in; fan_in; fan_in
+alert_accounts.csv,acct_id,int64,73,73,0,73,9; 1238; 93
+alert_accounts.csv,acct_name,int64,73,73,0,73,9; 1238; 93
+alert_accounts.csv,is_sar,bool,73,73,0,1,True; True; True
+alert_accounts.csv,model_id,int64,73,73,0,3,2; 2; 2
+alert_accounts.csv,start,int64,73,73,0,1,0; 0; 0
+alert_accounts.csv,end,int64,73,73,0,1,1000000; 1000000; 1000000
+alert_accounts.csv,schedule_id,int64,73,73,0,1,2; 2; 2
+alert_accounts.csv,bank_id,object,73,73,0,1,bank; bank; bank
+alert_transactions.csv,alert_id,int64,65,65,0,10,2; 0; 1
+alert_transactions.csv,alert_type,object,65,65,0,3,fan_in; fan_in; fan_in
+alert_transactions.csv,is_sar,bool,65,65,0,1,True; True; True
+alert_transactions.csv,tran_id,int64,65,65,0,65,23; 193; 222
+alert_transactions.csv,orig_acct,int64,65,65,0,51,424; 1238; 108
+alert_transactions.csv,bene_acct,int64,65,65,0,48,38; 9; 53
+alert_transactions.csv,tx_type,object,65,65,0,1,TRANSFER; TRANSFER; TRANSFER
+alert_transactions.csv,base_amt,float64,65,65,0,65,615.19; 335.76; 411.4
+alert_transactions.csv,tran_timestamp,object,65,65,0,53,2017-01-01T00:00:00Z; 2017-01-01T00:00:00Z; 2017-01-01T00:00:00Z
+sar_accounts.csv,ALERT_ID,int64,72,72,0,10,0; 0; 0
+sar_accounts.csv,ACCOUNT_ID,int64,72,72,0,72,1238; 9; 93
+sar_accounts.csv,CUSTOMER_ID,object,72,72,0,72,C_1238; C_9; C_93
+sar_accounts.csv,EVENT_DATE,int64,72,72,0,49,20170101; 20170101; 20170217
+sar_accounts.csv,ALERT_TYPE,object,72,72,0,3,fan_in; fan_in; fan_in
+sar_accounts.csv,ACCOUNT_TYPE,object,72,72,0,1,INDIVIDUAL; INDIVIDUAL; INDIVIDUAL
+sar_accounts.csv,IS_SAR,object,72,72,0,1,YES; YES; YES
+tx_log.csv,step,int64,121457,121457,0,720,0; 0; 0
+tx_log.csv,type,object,121457,121457,0,1,TRANSFER; TRANSFER; TRANSFER
+tx_log.csv,amount,float64,121457,121457,0,67243,501.95; 248.9; 552.61
+tx_log.csv,nameOrig,int64,121457,121457,0,890,982; 1107; 659
+tx_log.csv,oldbalanceOrig,float64,121457,121457,0,120769,79229.07; 54897.73; 64109.98
+tx_log.csv,newbalanceOrig,float64,121457,121457,0,119648,78727.12; 54648.83; 63557.36
+tx_log.csv,nameDest,int64,121457,121457,0,1112,23; 104; 107
+tx_log.csv,oldbalanceDest,float64,121457,121457,0,120293,99168.24; 80478.67; 99235.77
+tx_log.csv,newbalanceDest,float64,121457,121457,0,121154,99670.19; 80727.57; 99788.39
+tx_log.csv,isSAR,int64,121457,121457,0,2,0; 0; 0
+tx_log.csv,alertID,int64,121457,121457,0,11,-1; -1; -1
+tx_count.csv,step,int64,720,720,0,720,0; 1; 2
+tx_count.csv,normal,int64,720,720,0,149,251; 217; 243
+tx_count.csv,SAR,int64,720,720,0,4,3; 0; 0
+cash_tx.csv,tran_id,object,0,0,0,0,
+cash_tx.csv,orig_acct,object,0,0,0,0,
+cash_tx.csv,bene_acct,object,0,0,0,0,
+cash_tx.csv,tx_type,object,0,0,0,0,
+cash_tx.csv,base_amt,object,0,0,0,0,
+cash_tx.csv,tran_timestamp,object,0,0,0,0,
+cash_tx.csv,is_sar,object,0,0,0,0,
+cash_tx.csv,alert_id,object,0,0,0,0,
+accountMapping.csv,cust_acct_mapping_id,int64,1446,1446,0,1446,1; 2; 3
+accountMapping.csv,acct_id,int64,1446,1446,0,1446,0; 1; 2
+accountMapping.csv,cust_id,int64,1446,1446,0,1446,0; 1; 2
+accountMapping.csv,cust_acct_role,object,1446,1446,0,1,Primary; Primary; Primary
+accountMapping.csv,src_sys,int64,1446,1446,0,1,1; 1; 1
+accountMapping.csv,data_dump_dt,object,1446,1446,0,1,2017-01-02T00:00:00Z; 2017-01-02T00:00:00Z; 2017-01-02T00:00:00Z
+individuals-bulkload.csv,birthPlaceCountry,object,702,702,0,1,US; US; US
+individuals-bulkload.csv,countryofResidency,object,702,702,0,1,US; US; US
+individuals-bulkload.csv,deathTime,float64,702,0,702,0,
+individuals-bulkload.csv,firstName,float64,702,0,702,0,
+individuals-bulkload.csv,isActive,int64,702,702,0,1,1; 1; 1
+individuals-bulkload.csv,lastName,float64,702,0,702,0,
+individuals-bulkload.csv,legalName,float64,702,0,702,0,
+individuals-bulkload.csv,listedCompany,float64,702,0,702,0,
+individuals-bulkload.csv,maritalStatus,float64,702,0,702,0,
+individuals-bulkload.csv,middleName,float64,702,0,702,0,
+individuals-bulkload.csv,name,float64,702,0,702,0,
+individuals-bulkload.csv,nameAlias,float64,702,0,702,0,
+individuals-bulkload.csv,nationality,object,702,702,0,1,US; US; US
+individuals-bulkload.csv,occupation,float64,702,0,702,0,
+individuals-bulkload.csv,organizationSymbol,float64,702,0,702,0,
+individuals-bulkload.csv,partyId,int64,702,702,0,702,3; 4; 7
+individuals-bulkload.csv,partyType,object,702,702,0,1,Individual; Individual; Individual
+individuals-bulkload.csv,sourceOfIncome,float64,702,0,702,0,
+individuals-bulkload.csv,title,float64,702,0,702,0,
+individuals-bulkload.csv,website,float64,702,0,702,0,
+individuals-bulkload.csv,gender,float64,702,0,702,0,
+individuals-bulkload.csv,homePhone,float64,702,0,702,0,
+individuals-bulkload.csv,alternatePhone,float64,702,0,702,0,
+individuals-bulkload.csv,cellPhone,float64,702,0,702,0,
+individuals-bulkload.csv,primaryPhone,float64,702,0,702,0,
+individuals-bulkload.csv,workPhone,float64,702,0,702,0,
+individuals-bulkload.csv,alternateEmail,float64,702,0,702,0,
+individuals-bulkload.csv,companyEmail,float64,702,0,702,0,
+individuals-bulkload.csv,personalEmail,float64,702,0,702,0,
+individuals-bulkload.csv,workEmail,float64,702,0,702,0,
+individuals-bulkload.csv,isIndividual,float64,702,0,702,0,
+organizations-bulkload.csv,birthPlaceCountry,object,744,744,0,1,US; US; US
+organizations-bulkload.csv,countryOfIncorporation,object,744,744,0,1,US; US; US
+organizations-bulkload.csv,countryOfResidency,object,744,744,0,1,US; US; US
+organizations-bulkload.csv,deathTime,float64,744,0,744,0,
+organizations-bulkload.csv,firstName,float64,744,0,744,0,
+organizations-bulkload.csv,isActive,float64,744,0,744,0,
+organizations-bulkload.csv,lastName,float64,744,0,744,0,
+organizations-bulkload.csv,legalName,float64,744,0,744,0,
+organizations-bulkload.csv,listedCompany,float64,744,0,744,0,
+organizations-bulkload.csv,maritalStatus,float64,744,0,744,0,
+organizations-bulkload.csv,middleName,float64,744,0,744,0,
+organizations-bulkload.csv,name,float64,744,0,744,0,
+organizations-bulkload.csv,nameAlias,float64,744,0,744,0,
+organizations-bulkload.csv,nationality,object,744,744,0,1,US; US; US
+organizations-bulkload.csv,occupation,float64,744,0,744,0,
+organizations-bulkload.csv,organizationSymbol,float64,744,0,744,0,
+organizations-bulkload.csv,partyId,int64,744,744,0,744,0; 1; 2
+organizations-bulkload.csv,partyType,object,744,744,0,1,Organization; Organization; Organization
+organizations-bulkload.csv,sourceOfIncome,float64,744,0,744,0,
+organizations-bulkload.csv,title,float64,744,0,744,0,
+organizations-bulkload.csv,website,float64,744,0,744,0,
+organizations-bulkload.csv,gender,float64,744,0,744,0,
+organizations-bulkload.csv,homePhone,float64,744,0,744,0,
+organizations-bulkload.csv,alternatePhone,float64,744,0,744,0,
+organizations-bulkload.csv,cellPhone,float64,744,0,744,0,
+organizations-bulkload.csv,primaryPhone,float64,744,0,744,0,
+organizations-bulkload.csv,workPhone,float64,744,0,744,0,
+organizations-bulkload.csv,alternateEmail,float64,744,0,744,0,
+organizations-bulkload.csv,companyEmail,float64,744,0,744,0,
+organizations-bulkload.csv,personalEmail,float64,744,0,744,0,
+organizations-bulkload.csv,workEmail,float64,744,0,744,0,
+organizations-bulkload.csv,isIndividual,bool,744,744,0,1,False; False; False
+resolvedentities.csv,entityrefid,object,0,0,0,0,
+resolvedentities.csv,entityreference,object,0,0,0,0,
+resolvedentities.csv,partyid1,object,0,0,0,0,
+resolvedentities.csv,partyid2,object,0,0,0,0,
+resolvedentities.csv,partyid1entitytype,object,0,0,0,0,
+resolvedentities.csv,partyid2entitytype,object,0,0,0,0,
+resolvedentities.csv,score,object,0,0,0,0,
+resolvedentities.csv,reason,object,0,0,0,0,

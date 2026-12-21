@@ -1,0 +1,14 @@
+{
+ "variant": "M1perm",
+ "seed": 0,
+ "horizon": 14,
+ "val_pr_auc": 0.003462846432008244,
+ "grid_choice": [
+  3,
+  0.05,
+  1
+ ],
+ "n_features": 108,
+ "val_base_rate": 0.0027497463826151956,
+ "secs": 6.339919328689575
+}

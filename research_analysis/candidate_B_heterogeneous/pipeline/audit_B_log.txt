@@ -1,0 +1,46 @@
+PASS s0 home ids are exactly bank_home accounts 
+PASS s0 no forbidden feature names 
+PASS s0 brute-force feature recompute (60 random account/cutoff pairs, 3300 values) mismatches=0
+PASS s0 H=7 label recompute over all cutoffs x accounts mismatches=0
+PASS s0 H=7 cutoffs match Candidate A grid 
+PASS s0 H=7 no label-window overlap across partitions 
+PASS s0 H=14 label recompute over all cutoffs x accounts mismatches=0
+PASS s0 H=14 cutoffs match Candidate A grid 
+PASS s0 H=14 no label-window overlap across partitions 
+PASS s0 H=30 label recompute over all cutoffs x accounts mismatches=0
+PASS s0 H=30 cutoffs match Candidate A grid 
+PASS s0 H=30 no label-window overlap across partitions 
+PASS s0 features at cutoff 373 invariant to scrambled future transactions 
+PASS s0 all-node features restricted to home rows equal stored features 
+PASS s0 random scores PR-AUC ~ base rate 0.00264 vs 0.00265
+PASS s1 home ids are exactly bank_home accounts 
+PASS s1 no forbidden feature names 
+PASS s1 brute-force feature recompute (60 random account/cutoff pairs, 3300 values) mismatches=0
+PASS s1 H=7 label recompute over all cutoffs x accounts mismatches=0
+PASS s1 H=7 cutoffs match Candidate A grid 
+PASS s1 H=7 no label-window overlap across partitions 
+PASS s1 H=14 label recompute over all cutoffs x accounts mismatches=0
+PASS s1 H=14 cutoffs match Candidate A grid 
+PASS s1 H=14 no label-window overlap across partitions 
+PASS s1 H=30 label recompute over all cutoffs x accounts mismatches=0
+PASS s1 H=30 cutoffs match Candidate A grid 
+PASS s1 H=30 no label-window overlap across partitions 
+PASS s1 features at cutoff 373 invariant to scrambled future transactions 
+PASS s1 all-node features restricted to home rows equal stored features 
+PASS s1 random scores PR-AUC ~ base rate 0.00284 vs 0.00279
+PASS s2 home ids are exactly bank_home accounts 
+PASS s2 no forbidden feature names 
+PASS s2 brute-force feature recompute (60 random account/cutoff pairs, 3300 values) mismatches=0
+PASS s2 H=7 label recompute over all cutoffs x accounts mismatches=0
+PASS s2 H=7 cutoffs match Candidate A grid 
+PASS s2 H=7 no label-window overlap across partitions 
+PASS s2 H=14 label recompute over all cutoffs x accounts mismatches=0
+PASS s2 H=14 cutoffs match Candidate A grid 
+PASS s2 H=14 no label-window overlap across partitions 
+PASS s2 H=30 label recompute over all cutoffs x accounts mismatches=0
+PASS s2 H=30 cutoffs match Candidate A grid 
+PASS s2 H=30 no label-window overlap across partitions 
+PASS s2 features at cutoff 373 invariant to scrambled future transactions 
+PASS s2 all-node features restricted to home rows equal stored features 
+PASS s2 random scores PR-AUC ~ base rate 0.00240 vs 0.00237
+ALL PASS
