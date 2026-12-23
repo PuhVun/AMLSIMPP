@@ -1,0 +1,5 @@
+count,min_balance,max_balance,country,business_type,model,bank_id
+5443,50000,100000,US,I,0,bank_home
+800,100000,500000,US,O,0,bank_home
+3000,50000,100000,US,I,0,bank_ext_a
+2800,50000,100000,US,I,0,bank_ext_b
